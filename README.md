@@ -75,6 +75,17 @@ please open an issue and say how it went.
 
 If Rex gets a built-in action for this, use that instead.
 
+## Discussions
+
+Feature requests for a built-in version, on the Rex Discord (you need to be a
+member to open the links). Upvotes there help more than stars here.
+
+- [Tab navigation and numbers](https://discord.com/channels/1546797889009881158/1568763256997290196)
+- [Toggle to the most recently used tab/session](https://discord.com/channels/1546797889009881158/1578875742349951047),
+  where @chancez shared the script that gave this module the idea of alternating
+  Navigate Back and Navigate Forward
+- [Cross-host focus history](https://discord.com/channels/1546797889009881158/1576517033741262918)
+
 ## Test
 
 From the module's directory:
