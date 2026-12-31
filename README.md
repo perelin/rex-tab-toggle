@@ -38,6 +38,10 @@ rex.bind("ctrl+alt+left", "client.tab.previous")
 Rex for Mac runs actions from the configuration of the machine the app runs on.
 Install the module there. Remote hosts don't need it.
 
+Rex for iOS is different: it uses the configuration of the host that owns the
+session, and it has no Navigate Back. There, `tab_toggle` shows the next tab
+instead.
+
 To update, run `git pull` in the module's directory and `rex config reload`.
 
 ## How it works
@@ -61,7 +65,8 @@ The first two exist because Rex doesn't tell a script where Navigate Back landed
 
 ## Compatibility
 
-Used with Rex for Mac 1.0.2 and Rex Server 1.0.1. Not tested on Windows or iOS.
+Used with Rex for Mac 1.0.2 and Rex Server 1.0.1. Not tested on Windows. The iOS
+fallback is covered by the test, but not tried on a device.
 
 If Rex gets a built-in action for this, use that instead.
 

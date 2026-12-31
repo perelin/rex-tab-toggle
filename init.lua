@@ -12,6 +12,24 @@ local last_jump = nil -- { from = tab, to = tab or nil, undo = navigate action }
 
 local BACK, FORWARD = "client.navigate.back", "client.navigate.forward"
 
+local navigates = {} -- client ID -> whether that app has Navigate Back
+
+-- Rex for iOS runs the remote server's configuration but has no Navigate Back.
+-- With ctx.server set, the client is a desktop app and not known to that server.
+local function can_navigate(ctx)
+  local id = ctx.client_id
+  if ctx.server or not id then return true end
+  if navigates[id] == nil then
+    local info = rex.call("client.inspect", { client_id = id })
+    if not info or not info.actions then return true end
+    navigates[id] = false
+    for _, a in ipairs(info.actions) do
+      if a.name == BACK then navigates[id] = true end
+    end
+  end
+  return navigates[id]
+end
+
 local function contains(value, id)
   if value == id then return true end
   if type(value) ~= "table" then return false end
@@ -47,6 +65,11 @@ rex.action{
   category = "Tabs",
   keywords = "mru recent last tab toggle",
   run = function(ctx)
+    if not can_navigate(ctx) then
+      rex.client.queue("client.tab.next")
+      return true
+    end
+
     local here = current_tab(ctx)
     if not here then
       last_jump = nil

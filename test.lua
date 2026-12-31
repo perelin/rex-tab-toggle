@@ -6,7 +6,8 @@
 local HOST = { R = "remote", S = "remote" }
 local fails = 0
 
-local function world()
+local function world(client_actions)
+  client_actions = client_actions or { { name = "client.navigate.back" } }
   local W = { hist = { "A1" }, pos = 1 }
   local actions, queue = {}, {}
 
@@ -24,6 +25,10 @@ local function world()
     action = function(a) actions[a.name] = a end,
     session = session{ "A", "B", "C" },
     server = function() return { session = session{ "R", "S" } } end,
+    call = function(method)
+      assert(method == "client.inspect")
+      return { actions = client_actions }
+    end,
     client = { queue = function(name, args) queue[#queue + 1] = { name, args } end },
   }
 
@@ -41,6 +46,8 @@ local function world()
     elseif name == "session.select" then
       assert(not HOST[args.window_id], "session.select cannot reach remote sessions")
       W.go(args.window_id .. "1")
+    elseif name == "client.tab.next" then
+      W.go("C1")
     else
       error("unexpected action " .. name)
     end
@@ -49,7 +56,7 @@ local function world()
   function W.press(want, label)
     local pane = W.hist[W.pos]
     local host = HOST[pane:sub(1, 1)]
-    actions.tab_toggle.run({ session_id = host or "local", block_id = pane, server = host }, {})
+    actions.tab_toggle.run({ session_id = host or "local", block_id = pane, server = host, client_id = "app" }, {})
     local todo = queue
     queue = {}
     for _, q in ipairs(todo) do perform(q[1], q[2]) end
@@ -92,6 +99,9 @@ W.go("A2"); W.press("B", "pane change after jump, return")
 
 W = world()
 W.press("A", "only one tab")
+
+W = world{ { name = "client.tab.next" } }
+W.go("B1"); W.press("C", "app without Navigate Back shows the next tab")
 
 -- Known limits, pinned so that a change in behavior is noticed (see README).
 W = world()
