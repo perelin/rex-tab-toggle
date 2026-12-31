@@ -27,8 +27,8 @@ Then load it:
 rex config check && rex config reload
 ```
 
-By default, Ctrl+Tab is *Show Next Tab*. If you want to keep that action on
-another key, bind it too:
+This replaces the default for Ctrl+Tab, *Show Next Tab*. To keep cycling through
+tabs, bind those actions to other keys:
 
 ```lua
 rex.bind("ctrl+alt+right", "client.tab.next")
@@ -42,7 +42,11 @@ Rex for iOS is different: it uses the configuration of the host that owns the
 session, and it has no Navigate Back. There, `tab_toggle` shows the next tab
 instead.
 
-To update, run `git pull` in the module's directory and `rex config reload`.
+To update:
+
+```bash
+git -C ~/.config/rex/rex-tab-toggle pull && rex config reload
+```
 
 ## How it works
 
@@ -66,11 +70,14 @@ The first two exist because Rex doesn't tell a script where Navigate Back landed
 ## Compatibility
 
 Used with Rex for Mac 1.0.2 and Rex Server 1.0.1. Not tested on Windows. The iOS
-fallback is covered by the test, but not tried on a device.
+fallback is covered by the test, but not tried on a device. If you try either,
+please open an issue and say how it went.
 
 If Rex gets a built-in action for this, use that instead.
 
 ## Test
+
+From the module's directory:
 
 ```bash
 rex do ./test.lua
